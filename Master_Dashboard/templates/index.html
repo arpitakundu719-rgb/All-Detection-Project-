@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090a0d">
+    <title>Projects | AI Detection Hub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Main navigation">
+            <a class="brand" href="#projects" aria-label="Insight AI by Arpita Kundu home">
+                <span class="brand-mark" aria-hidden="true">◈</span>
+                <span class="brand-copy">
+                    <span>Insight <strong>AI</strong></span>
+                    <span class="brand-owner">Arpita Kundu</span>
+                </span>
+            </a>
+
+            <nav class="sidebar-nav" aria-label="Overview">
+                <a class="nav-link active" href="#projects" aria-current="page">
+                    <span class="nav-icon" aria-hidden="true">▦</span>
+                    <span>Overview</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-section-label">DETECTION SYSTEMS</div>
+            <nav class="sidebar-nav project-navigation">
+                <a class="nav-link" href="/fire/">
+                    <span class="nav-icon" aria-hidden="true">🔥</span>
+                    <span>Fire Detection</span>
+                </a>
+                <a class="nav-link" href="/number-plate/">
+                    <span class="nav-icon" aria-hidden="true">🚘</span>
+                    <span>Number Plate</span>
+                </a>
+                <a class="nav-link" href="/intrusion/">
+                    <span class="nav-icon" aria-hidden="true">🚨</span>
+                    <span>Intrusion Detection</span>
+                </a>
+                <a class="nav-link" href="/smart-factory/">
+                    <span class="nav-icon" aria-hidden="true">🏭</span>
+                    <span>Smart Factory</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="footer-indicator" aria-hidden="true"></span>
+                <span>4 project dashboards</span>
+            </div>
+        </aside>
+
+        <main class="main-content" id="projects">
+            <header class="topbar">
+                <label class="global-search">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="project-search" type="search" placeholder="Search projects" autocomplete="off">
+                    <kbd>/</kbd>
+                </label>
+                <div class="topbar-actions">
+                    <span class="workspace-label"><span aria-hidden="true">◉</span> Local workspace</span>
+                    <form class="logout-form" action="{{ url_for('logout') }}" method="post">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <button class="logout-button" type="submit">Log out</button>
+                    </form>
+                    <span class="avatar" aria-label="AI Detection user">AI</span>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="page-heading">
+                    <div>
+                        <p class="breadcrumb"><a href="#projects">Home</a><span>/</span>Projects</p>
+                        <h1>Projects</h1>
+                        <p class="page-subtitle">Choose a system to open its monitoring dashboard.</p>
+                    </div>
+                    <span class="project-count"><span class="count-dot"></span> 4 projects</span>
+                </div>
+
+                <section class="project-board" aria-labelledby="project-list-title">
+                    <div class="board-toolbar">
+                        <div class="toolbar-group">
+                            <span class="toolbar-label">VIEW</span>
+                            <label class="select-wrap">
+                                <span class="sr-only">Filter projects by category</span>
+                                <select id="category-filter">
+                                    <option value="all">All categories</option>
+                                    <option value="video">Video analytics</option>
+                                    <option value="factory">Factory operations</option>
+                                </select>
+                            </label>
+                        </div>
+                        <h2 id="project-list-title">All projects</h2>
+                    </div>
+
+                    <div class="project-grid" id="project-grid">
+                        <a class="project-card" id="fire-detection" href="/fire/" target="_blank" rel="noopener noreferrer" aria-label="Open Fire Detection dashboard" data-category="video" data-search="fire detection cctv video flame">
+                            <div class="card-heading">
+                                <div class="project-icon fire-icon" aria-hidden="true">🔥</div>
+                                <span class="category-tag">Video analytics</span>
+                            </div>
+                            <h3>Fire Detection</h3>
+                            <p>Monitor CCTV or video footage for fire and smoke activity.</p>
+                            <div class="card-footer">
+                                <span class="project-type">Safety monitoring</span>
+                                <span class="open-link">
+                                    Open dashboard <span aria-hidden="true">↗</span>
+                                </span>
+                            </div>
+                        </a>
+
+                        <a class="project-card" id="number-plate-detection" href="/number-plate/" target="_blank" rel="noopener noreferrer" aria-label="Open Number Plate Detection dashboard" data-category="video" data-search="number plate license vehicle registration car">
+                            <div class="card-heading">
+                                <div class="project-icon plate-icon" aria-hidden="true">🚘</div>
+                                <span class="category-tag">Video analytics</span>
+                            </div>
+                            <h3>Number Plate Detection</h3>
+                            <p>Detect vehicles and recognize their registration numbers.</p>
+                            <div class="card-footer">
+                                <span class="project-type">Vehicle recognition</span>
+                                <span class="open-link">
+                                    Open dashboard <span aria-hidden="true">↗</span>
+                                </span>
+                            </div>
+                        </a>
+
+                        <a class="project-card" id="intrusion-detection" href="/intrusion/" target="_blank" rel="noopener noreferrer" aria-label="Open Intrusion Detection dashboard" data-category="video" data-search="intrusion security restricted area movement">
+                            <div class="card-heading">
+                                <div class="project-icon intrusion-icon" aria-hidden="true">🚨</div>
+                                <span class="category-tag">Video analytics</span>
+                            </div>
+                            <h3>Intrusion Detection</h3>
+                            <p>Watch restricted areas and detect unexpected movement.</p>
+                            <div class="card-footer">
+                                <span class="project-type">Area security</span>
+                                <span class="open-link">
+                                    Open dashboard <span aria-hidden="true">↗</span>
+                                </span>
+                            </div>
+                        </a>
+
+                        <a class="project-card" id="smart-factory" href="/smart-factory/" target="_blank" rel="noopener noreferrer" aria-label="Open Smart Factory dashboard" data-category="factory" data-search="smart factory machine manufacturing cutting count">
+                            <div class="card-heading">
+                                <div class="project-icon factory-icon" aria-hidden="true">🏭</div>
+                                <span class="category-tag">Factory operations</span>
+                            </div>
+                            <h3>Smart Factory</h3>
+                            <p>Monitor factory machines and live cutting activity.</p>
+                            <div class="card-footer">
+                                <span class="project-type">Machine monitoring</span>
+                                <span class="open-link">
+                                    Open dashboard <span aria-hidden="true">↗</span>
+                                </span>
+                            </div>
+                        </a>
+                    </div>
+                    <p class="empty-state" id="empty-state" hidden>No projects match your search.</p>
+                </section>
+                <footer class="page-footer">AI Detection Hub <span>•</span> Project dashboard</footer>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById("project-search");
+        const categoryFilter = document.getElementById("category-filter");
+        const projectCards = Array.from(document.querySelectorAll(".project-card"));
+        const emptyState = document.getElementById("empty-state");
+
+        function filterProjects() {
+            const query = searchInput.value.trim().toLowerCase();
+            const category = categoryFilter.value;
+            let visibleCount = 0;
+
+            projectCards.forEach((card) => {
+                const matchesSearch = card.dataset.search.includes(query);
+                const matchesCategory = category === "all" || card.dataset.category === category;
+                const isVisible = matchesSearch && matchesCategory;
+                card.hidden = !isVisible;
+                if (isVisible) visibleCount += 1;
+            });
+
+            emptyState.hidden = visibleCount > 0;
+        }
+
+        searchInput.addEventListener("input", filterProjects);
+        categoryFilter.addEventListener("change", filterProjects);
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "/" && !["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+                event.preventDefault();
+                searchInput.focus();
+            }
+        });
+    </script>
+</body>
+
+</html>

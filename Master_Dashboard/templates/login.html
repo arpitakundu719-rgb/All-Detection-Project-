@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090a0d">
+    <title>Sign in | AI Detection Hub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="login-page">
+    <main class="login-panel">
+        <a class="login-brand" href="/" aria-label="Insight AI by Arpita Kundu">
+            <span class="login-brand-mark" aria-hidden="true">◈</span>
+            <span class="brand-copy">
+                <span>Insight <strong>AI</strong></span>
+                <span class="brand-owner">Arpita Kundu</span>
+            </span>
+        </a>
+
+        <p class="login-eyebrow">{% if setup_required %}FIRST-TIME SETUP{% else %}SECURE WORKSPACE{% endif %}</p>
+        <h1>{% if setup_required %}Create your admin account{% else %}Welcome back{% endif %}</h1>
+        <p class="login-subtitle">
+            {% if setup_required %}
+            Set up a username and password to protect your detection dashboards.
+            {% else %}
+            Sign in to open your detection dashboards.
+            {% endif %}
+        </p>
+
+        {% if error %}
+        <p class="login-error" role="alert">{{ error }}</p>
+        {% endif %}
+
+        <form class="login-form" action="{{ url_for('login', next=next_url) }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="next" value="{{ next_url }}">
+
+            <label for="username">Username</label>
+            <input
+                id="username"
+                name="username"
+                type="text"
+                autocomplete="username"
+                required
+                autofocus
+            >
+
+            <label for="password">Password</label>
+            <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="{% if setup_required %}new-password{% else %}current-password{% endif %}"
+                required
+            >
+
+            {% if setup_required %}
+            <label for="confirm-password">Confirm password</label>
+            <input
+                id="confirm-password"
+                name="confirm_password"
+                type="password"
+                autocomplete="new-password"
+                required
+            >
+            <p class="login-setup-note">Use at least 10 characters. Your password is saved as a hash on this computer.</p>
+            {% endif %}
+
+            <button type="submit">{% if setup_required %}Create account{% else %}Sign in{% endif %}</button>
+        </form>
+    </main>
+</body>
+
+</html>
